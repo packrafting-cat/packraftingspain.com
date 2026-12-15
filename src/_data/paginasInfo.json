@@ -1,22 +1,54 @@
 [
   {
     "ruta": "/tienda-online-y-comunidad-sobre-nosotros/",
-    "es": { "titulo": "Sobre nosotros", "html": "<p>Packrafting Spain nació para hacer crecer el packrafting en España. A través de la comunidad apoyamos a deportistas y aventureros en sus proyectos y expediciones, organizamos encuentros para conocernos y compartimos experiencias entre packrafters de habla hispana.</p><p>Nuestro objetivo es facilitar la conexión entre personas y que surjan nuevas amistades, para organizar juntos rutas, viajes y encuentros. ¿Quieres participar? <a href=\"/contact/\">Escríbenos</a> y síguenos en Instagram.</p>" },
-    "en": { "titulo": "About us", "html": "<p>Packrafting Spain was created to help packrafting grow in Spain. Through the community we support athletes and adventurers in their projects and expeditions, organise meetups and share experiences among Spanish-speaking packrafters.</p><p>Our goal is to bring people together and help new friendships happen, so we can plan routes, trips and meetups together. Want to join in? <a href=\"/en/contact/\">Write to us</a> and follow us on Instagram.</p>" }
+    "es": {
+      "titulo": "Sobre nosotros",
+      "html": "<p>Packrafting Spain nació para hacer crecer el packrafting en España. A través de la comunidad apoyamos a deportistas y aventureros en sus proyectos y expediciones, organizamos encuentros para conocernos y compartimos experiencias entre packrafters de habla hispana.</p><p>Nuestro objetivo es facilitar la conexión entre personas y que surjan nuevas amistades, para organizar juntos rutas, viajes y encuentros. ¿Quieres participar? <a href=\"/contact/\">Escríbenos</a> y síguenos en Instagram.</p>",
+      "descripcion": "Packrafting Spain nació para hacer crecer el packrafting en España. A través de la comunidad apoyamos a deportistas y aventureros en sus proyectos y…"
+    },
+    "en": {
+      "titulo": "About us",
+      "html": "<p>Packrafting Spain was created to help packrafting grow in Spain. Through the community we support athletes and adventurers in their projects and expeditions, organise meetups and share experiences among Spanish-speaking packrafters.</p><p>Our goal is to bring people together and help new friendships happen, so we can plan routes, trips and meetups together. Want to join in? <a href=\"/en/contact/\">Write to us</a> and follow us on Instagram.</p>",
+      "descripcion": "Packrafting Spain was created to help packrafting grow in Spain. Through the community we support athletes and adventurers in their projects and expeditions,…"
+    }
   },
   {
     "ruta": "/bases-patrocinio/",
-    "es": { "titulo": "Bases de patrocinio", "html": "<p>Packrafting Spain apoya proyectos y expediciones de packrafting. Si tienes uno en marcha, cuéntanos a través de <a href=\"/contact/\">contacto</a> qué quieres hacer, cuándo y qué apoyo necesitas.</p><p class=\"pendiente\">Bases completas pendientes de importar.</p>" },
-    "en": { "titulo": "Sponsorship terms", "html": "<p>Packrafting Spain supports packrafting projects and expeditions. If you have one underway, tell us through the <a href=\"/en/contact/\">contact page</a> what you plan to do, when, and what support you need.</p><p class=\"pendiente\">Full terms pending import.</p>" }
+    "es": {
+      "titulo": "Bases de patrocinio",
+      "html": "<p>Packrafting Spain apoya proyectos y expediciones de packrafting. Si tienes uno en marcha, cuéntanos a través de <a href=\"/contact/\">contacto</a> qué quieres hacer, cuándo y qué apoyo necesitas.</p><p class=\"pendiente\">Bases completas pendientes de importar.</p>",
+      "descripcion": "Packrafting Spain apoya proyectos y expediciones de packrafting. Si tienes uno en marcha, cuéntanos a través de contacto qué quieres hacer, cuándo y qué apoyo…"
+    },
+    "en": {
+      "titulo": "Sponsorship terms",
+      "html": "<p>Packrafting Spain supports packrafting projects and expeditions. If you have one underway, tell us through the <a href=\"/en/contact/\">contact page</a> what you plan to do, when, and what support you need.</p><p class=\"pendiente\">Full terms pending import.</p>",
+      "descripcion": "Packrafting Spain supports packrafting projects and expeditions. If you have one underway, tell us through the contact page what you plan to do, when, and what…"
+    }
   },
   {
     "ruta": "/encuentro-nacional-packrafting/",
-    "es": { "titulo": "Encuentro Nacional de Packrafting", "html": "<p>El Encuentro Nacional reúne a packrafters de todo el país para remar, aprender y conocerse. Cuando haya nueva edición publicaremos aquí fechas, lugar e inscripción.</p>" },
-    "en": { "titulo": "National Packrafting Meetup", "html": "<p>The National Meetup brings together packrafters from all over Spain to paddle, learn and get to know each other. Dates, venue and registration for the next edition will be published here.</p>" }
+    "es": {
+      "titulo": "Encuentro Nacional de Packrafting",
+      "html": "<p>El Encuentro Nacional reúne a packrafters de todo el país para remar, aprender y conocerse. Cuando haya nueva edición publicaremos aquí fechas, lugar e inscripción.</p>",
+      "descripcion": "El Encuentro Nacional reúne a packrafters de todo el país para remar, aprender y conocerse. Cuando haya nueva edición publicaremos aquí fechas, lugar e…"
+    },
+    "en": {
+      "titulo": "National Packrafting Meetup",
+      "html": "<p>The National Meetup brings together packrafters from all over Spain to paddle, learn and get to know each other. Dates, venue and registration for the next edition will be published here.</p>",
+      "descripcion": "The National Meetup brings together packrafters from all over Spain to paddle, learn and get to know each other. Dates, venue and registration for the next…"
+    }
   },
   {
     "ruta": "/terminos-y-condiciones/",
-    "es": { "titulo": "Términos y condiciones", "html": "<h2>Responsable</h2><p>Packrafting Spain · Valencia, España · <a href=\"mailto:info@packraftingspain.com\">info@packraftingspain.com</a></p><h2>Política de privacidad</h2><p>Esta web no usa cookies ni herramientas de seguimiento y no tiene registro de usuarios. Los datos que envías desde el formulario de contacto (nombre, email, teléfono y mensaje) se usan únicamente para responder a tu consulta. El formulario se envía a través del servicio Web3Forms, que reenvía el mensaje a nuestro correo.</p><p>No cedemos tus datos a terceros ni los conservamos más tiempo del necesario para atenderte. Puedes pedir el acceso, la rectificación o la supresión de tus datos escribiendo a <a href=\"mailto:info@packraftingspain.com\">info@packraftingspain.com</a>.</p><p class=\"pendiente\">Texto legal pendiente de revisión.</p>" },
-    "en": { "titulo": "Terms and conditions", "html": "<h2>Data controller</h2><p>Packrafting Spain · Valencia, Spain · <a href=\"mailto:info@packraftingspain.com\">info@packraftingspain.com</a></p><h2>Privacy policy</h2><p>This website does not use cookies or tracking tools and has no user accounts. The data you send through the contact form (name, email, phone and message) is only used to reply to your enquiry. The form is sent through the Web3Forms service, which forwards the message to our inbox.</p><p>We do not share your data with third parties or keep it longer than needed to help you. You can request access to, correction or deletion of your data by writing to <a href=\"mailto:info@packraftingspain.com\">info@packraftingspain.com</a>.</p><p class=\"pendiente\">Legal text pending review.</p>" }
+    "es": {
+      "titulo": "Términos y condiciones",
+      "html": "<h2>Responsable</h2><p>Packrafting Spain · Valencia, España · <a href=\"mailto:info@packraftingspain.com\">info@packraftingspain.com</a></p><h2>Política de privacidad</h2><p>Esta web no usa cookies ni herramientas de seguimiento y no tiene registro de usuarios. Los datos que envías desde el formulario de contacto (nombre, email, teléfono y mensaje) se usan únicamente para responder a tu consulta. El formulario se envía a través del servicio Web3Forms, que reenvía el mensaje a nuestro correo.</p><p>No cedemos tus datos a terceros ni los conservamos más tiempo del necesario para atenderte. Puedes pedir el acceso, la rectificación o la supresión de tus datos escribiendo a <a href=\"mailto:info@packraftingspain.com\">info@packraftingspain.com</a>.</p><p class=\"pendiente\">Texto legal pendiente de revisión.</p>",
+      "descripcion": "Esta web no usa cookies ni herramientas de seguimiento y no tiene registro de usuarios. Los datos que envías desde el formulario de contacto (nombre, email,…"
+    },
+    "en": {
+      "titulo": "Terms and conditions",
+      "html": "<h2>Data controller</h2><p>Packrafting Spain · Valencia, Spain · <a href=\"mailto:info@packraftingspain.com\">info@packraftingspain.com</a></p><h2>Privacy policy</h2><p>This website does not use cookies or tracking tools and has no user accounts. The data you send through the contact form (name, email, phone and message) is only used to reply to your enquiry. The form is sent through the Web3Forms service, which forwards the message to our inbox.</p><p>We do not share your data with third parties or keep it longer than needed to help you. You can request access to, correction or deletion of your data by writing to <a href=\"mailto:info@packraftingspain.com\">info@packraftingspain.com</a>.</p><p class=\"pendiente\">Legal text pending review.</p>",
+      "descripcion": "This website does not use cookies or tracking tools and has no user accounts. The data you send through the contact form (name, email, phone and message) is…"
+    }
   }
 ]

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if title %}{{ title }} - {% endif %}Packrafting Spain</title>
+  <title>{% if title and 'Packrafting Spain' in title %}{{ title }}{% elif title %}{{ title }} – Packrafting Spain{% else %}Packrafting Spain – {{ t.lema }}{% endif %}</title>
   <meta name="description" content="{{ description or t.lema }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
   {%- for l in langs %}

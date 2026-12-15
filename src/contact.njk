@@ -9,6 +9,7 @@ seccion: contacto
 bodyclass: is-gray
 eleventyComputed:
   title: "{{ i18n[lang].contacto.titulo }}"
+  description: "{{ i18n[lang].contacto.descripcion }}"
 ---
 {%- set t = i18n[lang] -%}
 {%- set c = t.contacto -%}

@@ -6,7 +6,11 @@
     "saltar": "Saltar al contenido",
     "menu": "Menú",
     "abrir_menu": "Abrir o cerrar el menú",
-    "nav": { "packrafts": "Packrafts", "comunidad": "Comunidad", "contacto": "Contacto" },
+    "nav": {
+      "packrafts": "Packrafts",
+      "comunidad": "Comunidad",
+      "contacto": "Contacto"
+    },
     "inicio": "Inicio",
     "blog_titulo": "Blog",
     "blog_subtitulo": "packrafting spain",
@@ -57,7 +61,8 @@
       "ok": "¡Gracias! Hemos recibido tu mensaje y te responderemos lo antes posible.",
       "error": "No se ha podido enviar el mensaje. Inténtalo de nuevo o escríbenos a",
       "sin_clave": "El formulario aún no está configurado. Mientras tanto, escríbenos a",
-      "asunto_web": "Nuevo mensaje desde packraftingspain.com"
+      "asunto_web": "Nuevo mensaje desde packraftingspain.com",
+      "descripcion": "Contacta con Packrafting Spain: dudas sobre packrafts Aoraki, la comunidad, el encuentro nacional o patrocinios. Teléfono, email y formulario."
     },
     "home": {
       "eyebrow": "Comunidad",
@@ -70,11 +75,13 @@
       "comunidad_texto": "Si también eres packrafter de habla hispana, comparte con nosotros tu historia y tus aventuras. Síguenos en Instagram y etiquétanos en tus fotos."
     },
     "packrafts": {
-      "titulo": "Packrafts Aoraki",
-      "texto": "Muy pronto encontrarás aquí toda la información sobre los packrafts Aoraki: modelos, características y para qué tipo de aventura es cada uno.",
-      "cta": "¿Tienes dudas mientras tanto? Escríbenos."
+      "titulo": "Packrafts Aoraki"
     },
-    "no_encontrada": { "titulo": "Página no encontrada", "texto": "Esta página no existe o se perdió al migrar la web antigua.", "boton": "Ir al blog" }
+    "no_encontrada": {
+      "titulo": "Página no encontrada",
+      "texto": "Esta página no existe o se perdió al migrar la web antigua.",
+      "boton": "Ir al blog"
+    }
   },
   "en": {
     "locale": "en-GB",
@@ -83,7 +90,11 @@
     "saltar": "Skip to content",
     "menu": "Menu",
     "abrir_menu": "Open or close the menu",
-    "nav": { "packrafts": "Packrafts", "comunidad": "Community", "contacto": "Contact" },
+    "nav": {
+      "packrafts": "Packrafts",
+      "comunidad": "Community",
+      "contacto": "Contact"
+    },
     "inicio": "Home",
     "blog_titulo": "Blog",
     "blog_subtitulo": "packrafting spain",
@@ -134,7 +145,8 @@
       "ok": "Thank you! We have received your message and will reply as soon as possible.",
       "error": "Your message could not be sent. Please try again or write to us at",
       "sin_clave": "The form is not set up yet. In the meantime, write to us at",
-      "asunto_web": "New message from packraftingspain.com"
+      "asunto_web": "New message from packraftingspain.com",
+      "descripcion": "Get in touch with Packrafting Spain: questions about Aoraki packrafts, the community, the national meetup or sponsorship. Phone, email and contact form."
     },
     "home": {
       "eyebrow": "Community",
@@ -147,10 +159,12 @@
       "comunidad_texto": "If you are a Spanish-speaking packrafter too, share your story and adventures with us. Follow us on Instagram and tag us in your photos."
     },
     "packrafts": {
-      "titulo": "Aoraki packrafts",
-      "texto": "Coming soon: everything about Aoraki packrafts – models, features and which adventure each one is made for.",
-      "cta": "Any questions in the meantime? Write to us."
+      "titulo": "Aoraki packrafts"
     },
-    "no_encontrada": { "titulo": "Page not found", "texto": "This page does not exist or was lost when the old website was migrated.", "boton": "Go to the blog" }
+    "no_encontrada": {
+      "titulo": "Page not found",
+      "texto": "This page does not exist or was lost when the old website was migrated.",
+      "boton": "Go to the blog"
+    }
   }
 }

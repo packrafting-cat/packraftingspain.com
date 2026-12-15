@@ -1,0 +1,72 @@
+{
+  "instagram": "https://www.instagram.com/aoraki_packraft/",
+  "review": "https://blog.packrafting.cat/packraft-aoraki-valkyrie-el-packraft-de-aguas-bravas-de-packrafting-spain-mi-primer-packraft-de-aguas-bravas",
+  "fotos": [
+    { "src": "https://exposure.accelerator.net/production/photos/rl6g33yhtwsci0qwdb3699xx7k5vjh83lhv3/original.jpg;resize(1200,_).jpeg", "es": "Packrafts Aoraki naranja, amarillo, rojo y azul en la orilla de un río de agua turquesa", "en": "Orange, yellow, red and blue Aoraki packrafts on the bank of a turquoise river" },
+    { "src": "https://exposure.accelerator.net/production/photos/n75x04xhx34lfvxhiedr7j5ecq1jqz4awnt5/original.jpg;resize(1200,_).jpeg", "es": "Cuatro packrafts Aoraki de colores apilados sobre la hierba", "en": "Four colourful Aoraki packrafts stacked on the grass" },
+    { "src": "https://exposure.accelerator.net/production/photos/zsj7bt613cdenq6rrxxr34yyqhtdpcohxn72/original.jpeg;resize(1200,_).jpeg", "es": "Packrafts Aoraki inflados en un prado durante un encuentro de packrafting", "en": "Inflated Aoraki packrafts in a meadow during a packrafting meetup" },
+    { "src": "https://exposure.accelerator.net/production/photos/xoci877rfmv4uwiv3n3malkchjiim0ce1rsb/original.jpg;resize(1200,_).jpeg", "es": "El equipo de Packrafting Spain con sus packrafts Aoraki junto a la bandera de la marca", "en": "The Packrafting Spain team with their Aoraki packrafts next to the brand flag" }
+  ],
+  "es": {
+    "intro": "Aoraki es la marca de packrafts de Packrafting Spain. Son barcos pensados para los ríos y los viajes que hacemos aquí: lo bastante robustos para las aguas bravas y lo bastante ligeros para llevarlos en la mochila, en la bici o en la bodega de un avión.",
+    "modelos_titulo": "Modelos",
+    "modelos": [
+      {
+        "nombre": "Aoraki Valkyrie",
+        "etiqueta": "Aguas bravas · con cubierta",
+        "texto": "El modelo de aguas bravas más vendido de la marca. La proa con rocker marcado mejora la maniobrabilidad en rápidos de clase III e incluso IV, y su estabilidad lo hace también una buena elección para quien empieza a aventurarse en el río. Gira con precisión, aguanta corrientes fuertes y mantiene un peso contenido para travesías que combinan remo y porteo.",
+        "enlace": "Lee nuestra prueba del Valkyrie"
+      },
+      {
+        "nombre": "Aoraki autovaciable",
+        "etiqueta": "Aguas bravas · autovaciable",
+        "texto": "Para quien prefiere un barco abierto en el río. Es ligero y compacto, tiene un buen suelo para la estabilidad y una proa que aparta el agua de los rápidos hacia los lados. Fácil de manejar: se puede hacer el esquimotaje con él."
+      }
+    ],
+    "medida_titulo": "Hecho a tu medida",
+    "medida": "Puedes elegir los colores y ajustar los accesorios a tu forma de remar. Los modelos de expedición llevan protector en la cremallera para cuidar una pieza clave de tu seguridad en los viajes largos.",
+    "aventuras_titulo": "Aoraki en acción",
+    "aventuras": [
+      "Travesía del glaciar Vatnajökull (Islandia), el más grande de Europa, de este a oeste, usando los packrafts como trineo.",
+      "Expediciones de packraft en el Gran Cañón del Colorado (Estados Unidos).",
+      "El equipo español remando en el río Soča durante el Encuentro Internacional de Packrafting en Eslovenia.",
+      "Ríos alpinos como el Guil, en Francia, y descensos en los ríos de la península."
+    ],
+    "cta_titulo": "¿Qué Aoraki es para ti?",
+    "cta": "Cuéntanos qué tipo de ríos y viajes tienes en mente y te ayudamos a elegir modelo y accesorios.",
+    "cta_boton": "Escríbenos",
+    "instagram": "Síguelos en Instagram",
+    "guia": "¿Aún dudas? Lee cómo elegir un buen packraft"
+  },
+  "en": {
+    "intro": "Aoraki is Packrafting Spain's own packraft brand. These boats are designed for the rivers and trips we do here: tough enough for whitewater and light enough to carry in a backpack, on a bike or in a plane's hold.",
+    "modelos_titulo": "Models",
+    "modelos": [
+      {
+        "nombre": "Aoraki Valkyrie",
+        "etiqueta": "Whitewater · decked",
+        "texto": "The brand's best-selling whitewater model. Its strongly rockered bow improves manoeuvrability in class III and even class IV rapids, and its stability also makes it a good choice for paddlers taking their first steps on the river. It turns precisely, holds its own in strong currents and keeps its weight down for trips that combine paddling and portaging.",
+        "enlace": "Read our Valkyrie review (in Spanish)"
+      },
+      {
+        "nombre": "Aoraki self-bailer",
+        "etiqueta": "Whitewater · self-bailing",
+        "texto": "For paddlers who prefer an open boat on the river. It is light and compact, with a stable floor and a bow that pushes rapid water out to the sides. Easy to handle – you can even roll it."
+      }
+    ],
+    "medida_titulo": "Made to measure",
+    "medida": "You can choose the colours and set up the accessories to suit the way you paddle. Expedition models come with a zip guard to protect a key part of your safety on long trips.",
+    "aventuras_titulo": "Aoraki in action",
+    "aventuras": [
+      "East-to-west crossing of the Vatnajökull glacier (Iceland), Europe's largest, using the packrafts as sleds.",
+      "Packraft expeditions in the Grand Canyon of the Colorado (USA).",
+      "The Spanish team paddling the Soča during the International Packrafting Meeting in Slovenia.",
+      "Alpine rivers such as the Guil in France, and descents on rivers across Spain."
+    ],
+    "cta_titulo": "Which Aoraki is right for you?",
+    "cta": "Tell us what kind of rivers and trips you have in mind and we'll help you choose the model and accessories.",
+    "cta_boton": "Write to us",
+    "instagram": "Follow them on Instagram",
+    "guia": "Still unsure? Read how to choose a good packraft"
+  }
+}

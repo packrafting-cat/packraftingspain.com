@@ -9,16 +9,57 @@ seccion: packrafts
 bodyclass: is-gray
 eleventyComputed:
   title: "{{ i18n[lang].packrafts.titulo }}"
+  description: "{{ packrafts[lang].intro }}"
+  ogimage: ""
 ---
 {%- set t = i18n[lang] -%}
+{%- set p = packrafts[lang] -%}
 <div class="pagehead wrap">
   <h1>{{ t.packrafts.titulo }}</h1>
 </div>
-<div class="wrap">
-  <article class="content single single--page">
+<div class="wrap packrafts">
+  <section class="single pk-intro">
+    <img class="pk-hero" src="{{ packrafts.fotos[0].src }}" alt="{{ packrafts.fotos[0][lang] }}" width="1200" height="675">
     <div class="single__body prose">
-      <p>{{ t.packrafts.texto }}</p>
-      <p><a href="{{ '/contact/' | url_idioma(lang) }}">{{ t.packrafts.cta }}</a></p>
+      <p class="pk-lead">{{ p.intro }}</p>
     </div>
-  </article>
+  </section>
+
+  <section class="pk-section">
+    <h2 class="section-title">{{ p.modelos_titulo }}</h2>
+    <div class="pk-models">
+      {%- for m in p.modelos %}
+      <article class="pk-model">
+        <p class="pk-tag">{{ m.etiqueta }}</p>
+        <h3>{{ m.nombre }}</h3>
+        <p>{{ m.texto }}</p>
+        {%- if m.enlace %}<a class="leer-mas" href="{{ packrafts.review }}" target="_blank" rel="noopener"{% if lang == 'en' %} hreflang="es"{% endif %}>{{ m.enlace }} <span aria-hidden="true">+</span></a>{% endif %}
+      </article>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="pk-section pk-split">
+    <div class="single single__body">
+      <h2 class="section-title">{{ p.medida_titulo }}</h2>
+      <p>{{ p.medida }}</p>
+      <h2 class="section-title pk-mt">{{ p.aventuras_titulo }}</h2>
+      <ul class="pk-list">{% for a in p.aventuras %}<li>{{ a }}</li>{% endfor %}</ul>
+    </div>
+    <div class="pk-gallery">
+      {%- for f in packrafts.fotos.slice(1) %}
+      <img src="{{ f.src }}" alt="{{ f[lang] }}" loading="lazy">
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="pk-cta">
+    <h2>{{ p.cta_titulo }}</h2>
+    <p>{{ p.cta }}</p>
+    <p class="pk-cta__links">
+      <a class="btn" href="{{ '/contact/' | url_idioma(lang) }}">{{ p.cta_boton }}</a>
+      <a class="btn btn--dark" href="{{ packrafts.instagram }}" target="_blank" rel="noopener">{{ p.instagram }} @aoraki_packraft</a>
+    </p>
+    <p><a href="{{ '/2021/01/23/como-elegir-un-packraft/' | url_idioma(lang) }}">{{ p.guia }}</a></p>
+  </section>
 </div>

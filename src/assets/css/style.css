@@ -208,3 +208,29 @@ h1, h2, h3, h4 { font-family: var(--font); color: var(--negro); line-height: 1.2
 .footer__bottom p { margin: 0; color: #c9ccd8; }
 .footer__bottom a { text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }
 .totop { font-weight: 600; text-decoration: none !important; }
+
+/* ---------- Packrafts (Aoraki) ---------- */
+.packrafts { padding-bottom: 4rem; }
+.pk-hero { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; }
+.pk-lead { font-size: 18px; line-height: 1.8; color: var(--negro); margin: 0; }
+.pk-section { margin-top: 3rem; }
+.pk-models { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
+@media (max-width: 760px) { .pk-models { grid-template-columns: 1fr; } }
+.pk-model { background: #fff; padding: 34px 32px; border-top: 3px solid var(--rojo); }
+.pk-model h3 { font-size: 20px; text-transform: uppercase; margin: .2rem 0 .8rem; }
+.pk-tag { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--rojo-osc); }
+.pk-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 30px; align-items: start; }
+@media (max-width: 860px) { .pk-split { grid-template-columns: 1fr; } }
+.pk-split .single__body { padding: 34px 32px; }
+.pk-mt { margin-top: 2rem; }
+.pk-list { padding-left: 1.2rem; margin: 0; }
+.pk-list li { margin-bottom: .6rem; }
+.pk-gallery { display: grid; gap: 12px; }
+.pk-gallery img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.pk-cta { margin-top: 3rem; background: var(--panel); color: #e6e8ef; padding: clamp(2rem, 5vw, 3.5rem); text-align: center; }
+.pk-cta h2 { color: #fff; font-size: 26px; text-transform: uppercase; margin: 0 0 .8rem; }
+.pk-cta p { max-width: 60ch; margin-inline: auto; }
+.pk-cta__links { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; margin: 1.6rem auto; }
+.pk-cta a:not(.btn) { color: #fff; }
+.pk-cta .btn--dark { background: #fff; color: var(--negro); }
+.pk-cta .btn--dark:hover { background: #e9e9e9; color: var(--negro); }

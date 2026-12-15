@@ -11,7 +11,7 @@ export default function () {
   return langs.flatMap((lang) =>
     info.map((p) => {
       const imp = importadas[lang]?.[p.ruta];
-      return { lang, ruta: p.ruta, titulo: imp?.titulo || p[lang].titulo, html: imp?.html || p[lang].html, importada: !!imp?.html };
+      return { lang, ruta: p.ruta, titulo: imp?.titulo || p[lang].titulo, descripcion: p[lang].descripcion, html: imp?.html || p[lang].html, importada: !!imp?.html };
     })
   );
 }
