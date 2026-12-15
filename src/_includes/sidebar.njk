@@ -13,7 +13,7 @@
       {%- for e in entradas | limit(5) %}
       {%- set tit = e | titulo_de(lang) %}
       <li>
-        <a class="recent__img{% if not e.imagen %} recent__img--ph{% endif %}" href="{{ e.url | url_idioma(lang) }}" tabindex="-1" aria-hidden="true">{% if e.imagen %}<img src="{{ e.imagen }}" alt="" loading="lazy">{% else %}<img src="/assets/img/favicon-192.png" alt="" loading="lazy">{% endif %}</a>
+        <a class="recent__img{% if not (e.miniatura or e.imagen) %} recent__img--ph{% endif %}" href="{{ e.url | url_idioma(lang) }}" tabindex="-1" aria-hidden="true">{% if e.miniatura or e.imagen %}<img src="{{ e.miniatura or e.imagen }}" alt="" width="68" height="68" loading="lazy">{% else %}<img src="/assets/img/favicon-192.png" alt="" loading="lazy">{% endif %}</a>
         <div>
           <a class="recent__title" href="{{ e.url | url_idioma(lang) }}">{{ tit }}</a>
           {%- set res = e | resumen_de(lang) or e.resumen %}
