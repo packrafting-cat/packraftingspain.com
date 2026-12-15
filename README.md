@@ -1,75 +1,69 @@
 # Packrafting Spain — web estática
 
-Reconstrucción de la antigua **packraftingspain.com** (WordPress + WooCommerce) como web 100 % estática,
-para alojarla gratis en **Cloudflare Pages** sin servidor ni base de datos.
+Recuperación de **packraftingspain.com** (antes WordPress + WooCommerce, tema Kallyas) como web
+100 % estática publicada en **Cloudflare Pages**, sin servidor, base de datos ni usuarios.
 
-- Generador: [Eleventy](https://www.11ty.dev/) (HTML + JSON, sin frameworks).
-- Mantiene **las mismas URLs** que la web antigua (`/producto/…`, `/categoria-producto/…`, `/2018/02/16/…`),
-  y redirige las que desaparecen (carrito, mi cuenta, archivos mensuales…) con `src/_redirects`.
-- Tienda sin pago online: lista de pedido que se guarda en el navegador y se envía por email.
-- Contacto con `mailto:`: no hay que mantener ningún servidor ni formulario externo.
+- **Rama `main`:** reproduce el aspecto original (logo, Montserrat, cabecera, blog con barra lateral).
+- **Rama `diseno-propuesta`:** propuesta de diseño alternativa (no se publica).
+
+Generador: [Eleventy](https://www.11ty.dev/). Cada `git push` a `main` vuelve a publicar la web.
+
+## Qué incluye
+
+- **Dos idiomas** con banderas: español en la raíz (`/blog/`) e inglés bajo `/en/` (`/en/blog/`).
+- **Menú:** Packrafts (packrafts Aoraki, contenido pendiente), Comunidad (el blog) y Contacto.
+- **Blog** con las 23 entradas originales, en las mismas URLs (`/2021/03/28/carlos-packrafting-spain/`),
+  buscador y entradas recientes; todo funciona en el navegador.
+- **Contacto** con formulario de [Web3Forms](https://web3forms.com) (gratuito, sin servidor propio).
+- **Pie** con el contenido original, rediseñado para que se lea bien (contraste AA).
+- **Redirecciones** de las URLs antiguas (tienda, productos, carrito, mi cuenta, `/lang-en/`…) en `src/_redirects`.
 
 ## Estructura
 
 ```
 src/
   _data/
-    site.json        ← nombre, email de pedidos, Instagram, blogs amigos
-    productos.json   ← catálogo (precio null = "Consultar")
-    entradas.json    ← entrevistas y artículos del blog
-    paginas.json     ← textos importados de páginas (sobre nosotros, encuentro…)
-    categorias.json, marcas.json
-  _includes/         ← plantillas (base, tarjetas)
-  assets/            ← CSS, JS, fuentes, iconos
-  img/archivo/       ← imágenes recuperadas del Wayback (las crea el importador)
-  *.njk / *.md       ← páginas
+    site.json          ← email, teléfono, redes, clave de Web3Forms, enlaces del pie
+    i18n.json          ← todos los textos de la interfaz en ES y EN
+    entradas.json      ← entradas del blog (titulo/html/resumen y sus versiones _en)
+    paginasInfo.json   ← textos provisionales de Sobre nosotros, Patrocinio, Encuentro y Términos
+    paginas.json       ← textos originales importados (los usa en lugar de los provisionales)
+  _includes/           ← plantilla base, tarjeta de entrada y barra lateral
+  assets/              ← CSS, JS, logo y favicons originales
+  img/archivo/         ← imágenes recuperadas del Wayback (las crea el importador)
 scripts/importar-wayback.mjs
 ```
 
-## Primeros pasos (en tu ordenador)
+## Configurar el formulario de contacto (una vez)
 
-Necesitas Node 18 o superior.
+1. Entra en https://web3forms.com, escribe `info@packraftingspain.com` y pulsa **Create Access Key**.
+2. Te llegará la clave por email. Ponla en `src/_data/site.json`, en `"web3forms_key"`.
+3. Haz commit y push. Los mensajes del formulario llegarán a ese correo.
+
+Mientras no haya clave, el formulario muestra el email para escribir directamente.
+
+## Recuperar los textos e imágenes originales
 
 ```bash
 npm install
-npm run importar      # trae textos, precios e imágenes del Wayback Machine (10-20 min)
-npm run dev           # http://localhost:8080
+npm run importar           # trae del Wayback textos e imágenes del blog y las páginas (10-20 min)
+npx @11ty/eleventy --serve # http://localhost:8080
 ```
 
-El importador es repetible: solo rellena los campos vacíos. Con `npm run importar -- --forzar`
-sobrescribe todo; con `npm run importar -- productos` (o `entradas`, `paginas`) importa solo una parte.
-Revisa el resultado antes de publicar: el Wayback no guardó todas las imágenes y algunas
-páginas pueden traer restos del maquetador antiguo que conviene limpiar a mano en el JSON.
+El importador se puede repetir: solo rellena lo que está vacío (`-- --forzar` sobrescribe todo;
+`-- entradas` o `-- paginas` importan solo una parte). Revisa el resultado y haz commit y push.
+La versión inglesa de las entradas se rellena después en `html_en` y `resumen_en`; mientras tanto,
+la página en inglés enlaza a la versión en español.
 
-**Antes de publicar, cambia el email** en `src/_data/site.json` (es donde llegan pedidos y consultas).
+## Cloudflare Pages
 
-## Subir a GitHub
-
-```bash
-git init -b main
-git add .
-git commit -m "Web estática de Packrafting Spain"
-gh repo create packraftingspain --public --source=. --push   # o créalo en github.com y haz git push
-```
-
-## Publicar en Cloudflare Pages
-
-1. Cloudflare → **Workers & Pages → Create → Pages → Connect to Git** y elige el repositorio.
-2. Configuración de build:
-   - Framework preset: **Eleventy**
-   - Build command: `npm run build`
-   - Output directory: `_site`
-   - Variable de entorno: `NODE_VERSION = 20`
-3. Guarda y despliega. Tendrás la web en `https://<proyecto>.pages.dev`.
-4. Dominio: en el proyecto → **Custom domains → packraftingspain.com**. Si el dominio
-   aún está registrado por vuestros amigos, lo más sencillo es pasar sus DNS a Cloudflare
-   (o añadir un CNAME `www` → `<proyecto>.pages.dev`).
-
-Cada `git push` a `main` vuelve a publicar la web automáticamente.
+- Build command: `npx @11ty/eleventy`
+- Build output directory: `_site`
+- La versión de Node la toma de `.nvmrc`.
 
 ## Editar contenido
 
-- **Producto nuevo**: añade un objeto a `productos.json` (`slug`, `nombre`, `categoria`, `marca`,
-  `precio`, `descripcion` en HTML, `imagenes` con rutas `/img/...`). La página se crea sola.
-- **Entrada nueva**: añade un objeto a `entradas.json` con `url` tipo `/2025/05/10/mi-ruta/`.
-- **Destacados de portada**: `"destacado": true` en el producto.
+- **Entrada nueva:** añade un objeto a `entradas.json` con `url` del tipo `/2026/05/10/mi-ruta/`,
+  `titulo`, `titulo_en`, `fecha`, `resumen`, `html` (y sus versiones `_en`) e `imagen` (`/img/...`).
+- **Textos de menús, botones y pie:** `i18n.json`.
+- **Enlaces del pie:** `site.json` → `pie`.

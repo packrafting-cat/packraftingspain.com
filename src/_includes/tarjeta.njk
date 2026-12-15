@@ -1,0 +1,13 @@
+{%- set tit = e | titulo_de(lang) -%}
+{%- set res = e | resumen_de(lang) or e.resumen -%}
+<article class="post-card" data-buscar="{{ (tit + ' ' + (res or '')) | lower }}">
+  {%- if e.imagen %}
+  <a class="post-card__img" href="{{ e.url | url_idioma(lang) }}" tabindex="-1" aria-hidden="true"><img src="{{ e.imagen }}" alt="" loading="lazy"></a>
+  {%- endif %}
+  <div class="post-card__body">
+    <h2 class="post-card__title"><a href="{{ e.url | url_idioma(lang) }}">{{ tit }}</a></h2>
+    <p class="post-meta"><time datetime="{{ e.fecha }}">{{ e.fecha | fecha_larga(lang) }}</time> {{ t.por }} <span class="post-meta__autor">{{ t.autor }}</span></p>
+    {%- if res %}<p class="post-card__excerpt">{{ res }}</p>{% endif %}
+    <a class="leer-mas" href="{{ e.url | url_idioma(lang) }}">{{ t.leer_mas }}<span class="sr-only">: {{ tit }}</span> <span aria-hidden="true">+</span></a>
+  </div>
+</article>

@@ -1,0 +1,24 @@
+---
+layout: base.njk
+pagination:
+  data: langs
+  size: 1
+  alias: lang
+permalink: "{{ '/packrafts/' | url_idioma(lang) }}"
+seccion: packrafts
+bodyclass: is-gray
+eleventyComputed:
+  title: "{{ i18n[lang].packrafts.titulo }}"
+---
+{%- set t = i18n[lang] -%}
+<div class="pagehead wrap">
+  <h1>{{ t.packrafts.titulo }}</h1>
+</div>
+<div class="wrap">
+  <article class="content single single--page">
+    <div class="single__body prose">
+      <p>{{ t.packrafts.texto }}</p>
+      <p><a href="{{ '/contact/' | url_idioma(lang) }}">{{ t.packrafts.cta }}</a></p>
+    </div>
+  </article>
+</div>

@@ -1,0 +1,20 @@
+---
+layout: base.njk
+pagination:
+  data: paginasPorIdioma
+  size: 1
+  alias: p
+permalink: "{{ p.ruta | url_idioma(p.lang) }}"
+bodyclass: is-gray
+eleventyComputed:
+  lang: "{{ p.lang }}"
+  title: "{{ p.titulo }}"
+---
+<div class="pagehead wrap">
+  <h1>{{ p.titulo }}</h1>
+</div>
+<div class="wrap">
+  <article class="content single single--page">
+    <div class="single__body prose">{{ p.html | safe }}</div>
+  </article>
+</div>

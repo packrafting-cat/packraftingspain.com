@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Importa desde el Wayback Machine (web.archive.org) los textos, precios e imágenes
+// Importa desde el Wayback Machine (web.archive.org) los textos e imágenes
 // de la antigua packraftingspain.com y los vuelca en src/_data/*.json y src/img/archivo/.
 //
 // Uso:   npm run importar            (todo)
-//        npm run importar -- productos | entradas | paginas
+//        npm run importar -- entradas | paginas
 //        npm run importar -- --sin-imagenes
 //
 // Es idempotente: puedes ejecutarlo varias veces. No toca lo que hayas editado a mano
@@ -139,64 +139,6 @@ async function limpiar($, $raiz) {
   return ($raiz.html() || "").replace(/\n{3,}/g, "\n\n").replace(/&nbsp;/g, " ").trim();
 }
 
-const precioNum = (t) => {
-  const m = (t || "").replace(/\./g, "").replace(",", ".").match(/(\d+(?:\.\d+)?)/);
-  return m ? Math.round(parseFloat(m[1])) : null;
-};
-
-// ---------- Productos ----------
-async function importarProductos() {
-  const productos = await leerJSON("productos.json");
-  let ok = 0;
-  for (const p of productos) {
-    process.stdout.write(`Producto ${p.slug} … `);
-    const html = await htmlArchivado(`/producto/${p.slug}/`);
-    if (!html) { console.log("sin captura"); continue; }
-    const $ = cheerio.load(html);
-
-    const nombre = $(".product_title").first().text().trim();
-    if (nombre && (FORZAR || !p.nombre_original)) p.nombre_original = nombre;
-
-    // Precio: el de oferta (<ins>) si existe; si no, el primero
-    const $precio = $(".summary .price").first();
-    const txt = $precio.find("ins .amount").first().text() || $precio.find(".amount").first().text();
-    const precio = precioNum(txt);
-    if (precio && (FORZAR || p.precio == null)) p.precio = precio;
-
-    // Categoría y marca reales
-    const cats = $(".posted_in a").map((_, a) => ($(a).attr("href") || "").replace(/.*\/categoria-producto\//, "")).get();
-    for (const c of cats) {
-      const [cat, sub] = c.replace(/\/$/, "").split("/");
-      if (cat && cat !== "sin-categorizar" && FORZAR) p.categoria = cat;
-      if (cat === "packrafts" && sub && (FORZAR || !p.marca)) p.marca = sub;
-    }
-
-    if (FORZAR || !p.descripcion) {
-      const corta = $(".woocommerce-product-details__short-description").first();
-      const larga = $("#tab-description, .woocommerce-Tabs-panel--description").first();
-      larga.find("h2").first().filter((_, h) => /descripci/i.test($(h).text())).remove();
-      const partes = [];
-      if (corta.length) partes.push(await limpiar($, corta));
-      if (larga.length) partes.push(await limpiar($, larga));
-      p.descripcion = partes.filter(Boolean).join("\n");
-    }
-
-    if (FORZAR || !p.imagenes?.length) {
-      const srcs = $(".woocommerce-product-gallery__image").map((_, el) => {
-        const $e = $(el);
-        return $e.find("a").attr("href") || $e.find("img").attr("data-large_image") || $e.find("img").attr("src");
-      }).get();
-      const imgs = [];
-      for (const s of [...new Set(srcs)].slice(0, 8)) { const l = await bajarImagen(s); if (l) imgs.push(l); }
-      if (!imgs.length) { const og = await bajarImagen($('meta[property="og:image"]').attr("content")); if (og) imgs.push(og); }
-      p.imagenes = imgs;
-    }
-    ok++;
-    console.log(`✓ ${p.precio ?? "s/p"} € · ${p.imagenes.length} img`);
-    await escribirJSON("productos.json", productos);
-  }
-  console.log(`Productos importados: ${ok}/${productos.length}`);
-}
 
 // ---------- Entradas del blog ----------
 async function importarEntradas() {
@@ -209,6 +151,7 @@ async function importarEntradas() {
     const $ = cheerio.load(html);
     const titulo = $("h1.entry-title, .kl-blog-post-title").first().text().trim();
     if (titulo && (FORZAR || !e.titulo_original)) e.titulo_original = titulo;
+    // El texto en inglés (html_en, resumen_en) se rellena después traduciendo el español.
 
     if (FORZAR || !e.html) {
       // Tema Kallyas: cuerpo del post + bloques del maquetador (zn_*) dentro de #content
@@ -229,26 +172,28 @@ async function importarEntradas() {
 }
 
 // ---------- Páginas informativas ----------
-const PAGINAS = ["/tienda-online-y-comunidad-sobre-nosotros/", "/encuentro-nacional-packrafting/", "/bases-patrocinio/", "/terminos-y-condiciones/"];
+// Los términos originales eran los de la tienda: no se importan, la web usa su propio texto legal.
+const PAGINAS = ["/tienda-online-y-comunidad-sobre-nosotros/", "/encuentro-nacional-packrafting/", "/bases-patrocinio/"];
 async function importarPaginas() {
   const paginas = await leerJSON("paginas.json");
   for (const ruta of PAGINAS) {
     process.stdout.write(`Página ${ruta} … `);
-    if (paginas[ruta]?.html && !FORZAR) { console.log("ya importada"); continue; }
+    paginas.es ??= {};
+    if (paginas.es[ruta]?.html && !FORZAR) { console.log("ya importada"); continue; }
     const html = await htmlArchivado(ruta);
     if (!html) { console.log("sin captura"); continue; }
     const $ = cheerio.load(html);
     const $c = $("#content").first().length ? $("#content").first() : $("body");
+    const titulo = $("h1.page-title, .page-title, h1").first().text().trim();
     $c.find(".page-title, h1").first().remove();
-    paginas[ruta] = { html: await limpiar($, $c) };
-    console.log(`✓ ${paginas[ruta].html.length} car.`);
+    paginas.es[ruta] = { titulo: titulo || undefined, html: await limpiar($, $c) };
+    console.log(`✓ ${paginas.es[ruta].html.length} car.`);
     await escribirJSON("paginas.json", paginas);
   }
 }
 
 // ---------- Main ----------
 console.log("Importando desde web.archive.org (puede tardar 10-20 min; archive.org limita las peticiones)…\n");
-if (!SOLO || SOLO === "productos") await importarProductos();
 if (!SOLO || SOLO === "entradas") await importarEntradas();
 if (!SOLO || SOLO === "paginas") await importarPaginas();
 console.log("\nListo. Revisa los cambios con `npm run dev` y `git diff` antes de publicar.");

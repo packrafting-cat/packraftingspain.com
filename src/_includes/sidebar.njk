@@ -1,0 +1,26 @@
+<aside class="sidebar">
+  <section class="widget">
+    <h2 class="widget__title">{{ t.buscar }}</h2>
+    <form class="searchform" action="{{ '/blog/' | url_idioma(lang) }}" method="get" role="search">
+      <label class="sr-only" for="q-{{ lang }}">{{ t.buscar }}</label>
+      <input id="q-{{ lang }}" type="search" name="q" placeholder="{{ t.buscar_placeholder }}" data-q>
+      <button type="submit" aria-label="{{ t.buscar }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </form>
+  </section>
+  <section class="widget">
+    <h2 class="widget__title">{{ t.recientes }}</h2>
+    <ul class="recent">
+      {%- for e in entradas | limit(5) %}
+      {%- set tit = e | titulo_de(lang) %}
+      <li>
+        <a class="recent__img{% if not e.imagen %} recent__img--ph{% endif %}" href="{{ e.url | url_idioma(lang) }}" tabindex="-1" aria-hidden="true">{% if e.imagen %}<img src="{{ e.imagen }}" alt="" loading="lazy">{% else %}<img src="/assets/img/favicon-192.png" alt="" loading="lazy">{% endif %}</a>
+        <div>
+          <a class="recent__title" href="{{ e.url | url_idioma(lang) }}">{{ tit }}</a>
+          {%- set res = e | resumen_de(lang) or e.resumen %}
+          {%- if res %}<p>{{ res | recortar(48) }}</p>{% endif %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+</aside>

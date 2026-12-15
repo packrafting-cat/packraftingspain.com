@@ -1,9 +1,0 @@
-[
-  {"slug": "packrafts", "nombre": "Packrafts", "intro": "Barcas hinchables ligeras para llevar en la mochila: de aguas tranquilas a aguas bravas."},
-  {"slug": "accesorios", "nombre": "Accesorios", "intro": "Quillas, cubiertas, bolsas estancas, reparación, libros y todo lo que completa tu packraft."},
-  {"slug": "palas", "nombre": "Palas", "intro": "Palas desmontables pensadas para viajar ligero."},
-  {"slug": "chalecos", "nombre": "Chalecos (PFD)", "intro": "Chalecos de flotación para ir seguro en el agua."},
-  {"slug": "calzados", "nombre": "Calzado", "intro": "Calzado para barrancos, ríos y aproximaciones mojadas."},
-  {"slug": "mochilas", "nombre": "Mochilas", "intro": "Mochilas para cargar el packraft y el equipo."},
-  {"slug": "ropa", "nombre": "Ropa", "intro": "Trajes secos y ropa técnica para el agua."}
-]

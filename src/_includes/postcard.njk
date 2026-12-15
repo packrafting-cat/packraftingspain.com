@@ -1,6 +1,0 @@
-<a class="postcard" href="{{ e.url }}">
-  {% if e.imagen %}<img src="{{ e.imagen }}" alt="" loading="lazy">{% endif %}
-  <span class="postcard__meta">{{ "Entrevista" if e.tipo == "entrevista" else "Artículo" }} · {{ e.fecha | fecha }}</span>
-  <b>{{ e.titulo }}</b>
-  {% if e.resumen %}<span>{{ e.resumen }}</span>{% endif %}
-</a>

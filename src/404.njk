@@ -1,10 +1,20 @@
 ---
 layout: base.njk
-title: Página no encontrada
 permalink: /404.html
+bodyclass: is-gray
+title: "Página no encontrada / Page not found"
+eleventyExcludeFromCollections: true
 ---
-<section class="wrap pagehead">
-  <h1>Aquí no hay río</h1>
-  <p class="lead">Esta página no existe o se perdió al migrar la web antigua.</p>
-  <p><a class="btn" href="/">Volver al inicio</a> <a class="btn btn--ghost" href="/shop/">Ir a la tienda</a></p>
-</section>
+<div class="pagehead wrap">
+  <h1>{{ i18n.es.no_encontrada.titulo }}</h1>
+  <p class="pagehead__sub" lang="en">{{ i18n.en.no_encontrada.titulo }}</p>
+</div>
+<div class="wrap">
+  <article class="content single single--page">
+    <div class="single__body prose">
+      <p>{{ i18n.es.no_encontrada.texto }}</p>
+      <p lang="en">{{ i18n.en.no_encontrada.texto }}</p>
+      <p><a class="btn" href="/blog/">{{ i18n.es.no_encontrada.boton }}</a> <a class="btn btn--dark" href="/en/blog/" lang="en">{{ i18n.en.no_encontrada.boton }}</a></p>
+    </div>
+  </article>
+</div>

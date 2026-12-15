@@ -1,12 +1,29 @@
 ---
 layout: base.njk
-title: Comunidad
-permalink: /blog/
+pagination:
+  data: langs
+  size: 1
+  alias: lang
+permalink: "{{ '/blog/' | url_idioma(lang) }}"
+seccion: blog
+bodyclass: is-gray
+eleventyComputed:
+  title: "{{ i18n[lang].nav.comunidad }}"
+  description: "{{ i18n[lang].blog_descripcion }}"
 ---
-<section class="wrap pagehead">
-  <h1>Historias de packrafters</h1>
-  <p class="lead">Entrevistas y artículos de la comunidad Packrafting Spain. ¿Quieres contar la tuya? <a href="/contact/">Escríbenos</a>.</p>
-</section>
-<section class="wrap"><div class="posts">
-  {% for e in entradas %}{% include "postcard.njk" %}{% endfor %}
-</div></section>
+{%- set t = i18n[lang] -%}
+<div class="pagehead wrap">
+  <h1>{{ t.blog_titulo }}</h1>
+  <p class="pagehead__sub">{{ t.blog_subtitulo }}</p>
+</div>
+<div class="wrap layout">
+  <div class="content">
+    <p class="search-status" data-search-status hidden></p>
+    <div class="post-grid" data-post-grid>
+      {%- for e in entradas %}{% include "tarjeta.njk" %}{% endfor %}
+    </div>
+    <p class="search-empty" data-search-empty hidden>{{ t.sin_resultados }} <a href="{{ '/blog/' | url_idioma(lang) }}">{{ t.ver_todas }}</a></p>
+  </div>
+  {% include "sidebar.njk" %}
+</div>
+<script>window.I18N_BUSCAR = {{ {"resultados": t.resultados} | json | safe }};</script>

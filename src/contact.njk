@@ -1,33 +1,74 @@
 ---
 layout: base.njk
-title: Contacto
-permalink: /contact/
+pagination:
+  data: langs
+  size: 1
+  alias: lang
+permalink: "{{ '/contact/' | url_idioma(lang) }}"
+seccion: contacto
+bodyclass: is-gray
+eleventyComputed:
+  title: "{{ i18n[lang].contacto.titulo }}"
 ---
-<section class="wrap pagehead">
-  <h1>Contacto</h1>
-  <p class="lead">Dudas sobre material, tu historia para el blog, el encuentro o patrocinios: escríbenos.</p>
-</section>
-<section class="wrap split">
-  <form class="form" data-mailto-form>
-    <label>Nombre<input name="nombre" required autocomplete="name"></label>
-    <label>Email<input name="email" type="email" required autocomplete="email"></label>
-    <label>Asunto
-      <select name="asunto">
-        <option>Consulta sobre material</option>
-        <option>Quiero contar mi historia</option>
-        <option>Encuentro nacional</option>
-        <option>Patrocinio</option>
-        <option>Otro</option>
-      </select>
-    </label>
-    <label>Mensaje<textarea name="mensaje" rows="6" required></textarea></label>
-    <button class="btn" type="submit">Abrir en mi correo</button>
-    <p class="note">El formulario abre tu programa de correo con el mensaje preparado; no guardamos nada en ningún servidor.</p>
-  </form>
-  <div>
-    <h2>Directo</h2>
-    <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
-    <p><a href="{{ site.instagram }}" rel="noopener">Instagram @packraftingspain</a></p>
+{%- set t = i18n[lang] -%}
+{%- set c = t.contacto -%}
+<div class="wrap contact">
+  <div class="contact__info">
+    <h1>{{ c.titulo }}</h1>
+    <p class="contact__lines">
+      Packrafting Spain<br>
+      <a href="tel:{{ site.telefono | replace(' ', '') }}">{{ site.telefono }}</a><br>
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+    </p>
+    <hr>
+    <h2>{{ c.ubicacion }}</h2>
+    <p class="contact__lines">{{ site.ubicacion[0] }}<br>{{ "Spain" if lang == "en" else site.ubicacion[1] }}</p>
   </div>
-</section>
-<script>window.SITE_EMAIL = {{ site.email | json | safe }};</script>
+
+  <div class="contact__panel">
+    <h2>{{ c.panel }}</h2>
+    <form class="cform" action="https://api.web3forms.com/submit" method="POST" data-web3forms novalidate>
+      <input type="hidden" name="access_key" value="{{ site.web3forms_key }}">
+      <input type="hidden" name="subject" value="{{ c.asunto_web }}">
+      <input type="hidden" name="from_name" value="packraftingspain.com">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="cform__row">
+        <div class="field">
+          <label for="f-nombre">{{ c.nombre }} <span aria-hidden="true">*</span><span class="sr-only">({{ c.obligatorio }})</span></label>
+          <input id="f-nombre" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="f-tel">{{ c.telefono }}</label>
+          <input id="f-tel" name="phone" type="tel" autocomplete="tel">
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-email">{{ c.email }} <span aria-hidden="true">*</span><span class="sr-only">({{ c.obligatorio }})</span></label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="f-asunto">{{ c.asunto }} <span aria-hidden="true">*</span><span class="sr-only">({{ c.obligatorio }})</span></label>
+        <input id="f-asunto" name="asunto" type="text" required>
+      </div>
+      <div class="field">
+        <label for="f-mensaje">{{ c.mensaje }} <span aria-hidden="true">*</span><span class="sr-only">({{ c.obligatorio }})</span></label>
+        <textarea id="f-mensaje" name="message" rows="6" required></textarea>
+      </div>
+      <div class="check">
+        <input id="f-priv" name="privacidad" type="checkbox" value="aceptada" required>
+        <label for="f-priv">{{ c.acepto }} <a href="{{ '/terminos-y-condiciones/' | url_idioma(lang) }}">{{ c.politicas }}</a></label>
+      </div>
+      <div class="cform__actions">
+        <p class="cform__status" role="status" aria-live="polite" data-status></p>
+        <button class="btn" type="submit" data-enviar>{{ c.enviar }}</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+  window.CONTACTO = {{ {
+    "enviando": c.enviando, "enviar": c.enviar, "ok": c.ok,
+    "error": c.error, "sin_clave": c.sin_clave, "email": site.email
+  } | json | safe }};
+</script>

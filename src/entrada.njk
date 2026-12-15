@@ -1,21 +1,44 @@
 ---
 layout: base.njk
 pagination:
-  data: entradas
+  data: entradasPorIdioma
   size: 1
-  alias: e
-permalink: "{{ e.url }}"
+  alias: item
+permalink: "{{ item.e.url | url_idioma(item.lang) }}"
+seccion: blog
+bodyclass: is-gray
 eleventyComputed:
-  title: "{{ e.titulo }}"
-  ogimage: "{{ e.imagen or '' }}"
+  lang: "{{ item.lang }}"
+  title: "{{ item.e | titulo_de(item.lang) }}"
+  description: "{{ item.e | resumen_de(item.lang) or item.e.resumen }}"
+  ogimage: "{{ item.e.imagen or '' }}"
 ---
-<article class="wrap article">
-  <p class="crumbs"><a href="/blog/">Comunidad</a> / {{ "Entrevista" if e.tipo == "entrevista" else "Artículo" }}</p>
-  <h1>{{ e.titulo }}</h1>
-  <p class="postcard__meta">{{ e.fecha | fecha }}</p>
-  {% if e.imagen %}<img class="article__hero" src="{{ e.imagen }}" alt="">{% endif %}
-  <div class="prose">
-    {% if e.html %}{{ e.html | safe }}{% else %}<p class="pending">Texto pendiente de importar.</p>{% endif %}
-  </div>
-  <p><a class="more" href="/blog/">← Volver a la comunidad</a></p>
-</article>
+{%- set e = item.e -%}
+{%- set t = i18n[lang] -%}
+{%- set cuerpo = e | html_de(lang) -%}
+<div class="pagehead wrap">
+  <p class="pagehead__crumbs"><a href="{{ '/blog/' | url_idioma(lang) }}">{{ t.blog_titulo }}</a></p>
+</div>
+<div class="wrap layout">
+  <article class="content single">
+    {%- if e.imagen %}<img class="single__img" src="{{ e.imagen }}" alt="">{% endif %}
+    <div class="single__body">
+      <h1 class="single__title">{{ e | titulo_de(lang) }}</h1>
+      <p class="post-meta"><time datetime="{{ e.fecha }}">{{ e.fecha | fecha_larga(lang) }}</time> {{ t.por }} <span class="post-meta__autor">{{ t.autor }}</span></p>
+      <div class="prose">
+        {%- if cuerpo %}
+          {{ cuerpo | safe }}
+        {%- elif lang == "en" and e.html %}
+          <p class="aviso">{{ t.solo_espanol }} <a href="{{ e.url }}" hreflang="es" lang="es">{{ e.titulo }}</a></p>
+        {%- else %}
+          <p class="pendiente">{{ t.pendiente }}</p>
+        {%- endif %}
+      </div>
+      <nav class="postnav" aria-label="{{ t.blog_titulo }}">
+        {%- if item.anterior %}<a class="postnav__prev" href="{{ item.anterior.url | url_idioma(lang) }}"><span>{{ t.anterior }}</span>{{ item.anterior | titulo_de(lang) }}</a>{% else %}<span></span>{% endif %}
+        {%- if item.siguiente %}<a class="postnav__next" href="{{ item.siguiente.url | url_idioma(lang) }}"><span>{{ t.siguiente }}</span>{{ item.siguiente | titulo_de(lang) }}</a>{% endif %}
+      </nav>
+    </div>
+  </article>
+  {% include "sidebar.njk" %}
+</div>
