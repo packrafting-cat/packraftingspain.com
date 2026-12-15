@@ -1,0 +1,30 @@
+{
+  "nombre": "Packrafting Spain",
+  "url": "https://packraftingspain.com",
+  "lema": "Tienda y comunidad de packrafting",
+  "email": "hola@packraftingspain.com",
+  "instagram": "https://www.instagram.com/packraftingspain/",
+  "nota_email": "CAMBIAR: pon aquí el email real al que deben llegar los pedidos y consultas",
+  "blogs": [
+    {
+      "nombre": "La vida es silbar",
+      "url": ""
+    },
+    {
+      "nombre": "Planeta Packraft",
+      "url": ""
+    },
+    {
+      "nombre": "Un kayak en la mochila",
+      "url": ""
+    },
+    {
+      "nombre": "Blog Rowild",
+      "url": ""
+    },
+    {
+      "nombre": "Packrafting.cat",
+      "url": "https://blog.packrafting.cat"
+    }
+  ]
+}

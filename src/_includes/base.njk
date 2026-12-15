@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} · {% endif %}{{ site.nombre }}</title>
+  <meta name="description" content="{{ description or site.lema }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <meta property="og:title" content="{{ title or site.nombre }}">
+  <meta property="og:description" content="{{ description or site.lema }}">
+  <meta property="og:type" content="website">
+  {% if ogimage %}<meta property="og:image" content="{{ site.url }}{{ ogimage }}">{% endif %}
+  <link rel="preload" href="/assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body class="{{ bodyclass }}">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="logo" href="/" aria-label="{{ site.nombre }} – inicio">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 30c6 6 34 6 40 0l-3-4H7z" fill="currentColor"/><path d="M14 24l10-16 10 16z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M4 38c5 3 9 3 13 0s9-3 14 0 9 3 13 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <span>Packrafting<b>Spain</b></span>
+      </a>
+      <button class="navtoggle" aria-expanded="false" aria-controls="nav">Menú</button>
+      <nav id="nav" class="nav">
+        <div class="nav__item nav__item--has">
+          <a href="/categoria-producto/packrafts/">Packrafts</a>
+          <div class="nav__sub">
+            {% for m in marcas %}<a href="/categoria-producto/packrafts/{{ m.slug }}/">{{ m.nombre }}</a>{% endfor %}
+          </div>
+        </div>
+        <a href="/categoria-producto/accesorios/">Accesorios</a>
+        <a href="/categoria-producto/palas/">Palas</a>
+        <a href="/categoria-producto/chalecos/">PFD</a>
+        <a href="/categoria-producto/mochilas/">Mochilas</a>
+        <a href="/categoria-producto/ropa/">Ropa</a>
+        <a href="/blog/">Comunidad</a>
+        <a href="/contact/">Contacto</a>
+      </nav>
+      <a class="cartlink" href="/cart/" aria-label="Lista de pedido">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7zM9 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span class="cartcount" data-cart-count>0</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    {{ content | safe }}
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div>
+        <p class="footer__brand">Packrafting<b>Spain</b></p>
+        <p>{{ site.lema }}. Rutas, encuentros y material para llevar un barco en la mochila.</p>
+        <p><a href="{{ site.instagram }}" rel="noopener">Instagram</a> · <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      </div>
+      <div>
+        <h3>Tienda</h3>
+        <a href="/shop/">Todo el catálogo</a>
+        {% for c in categorias %}<a href="/categoria-producto/{{ c.slug }}/">{{ c.nombre }}</a>{% endfor %}
+      </div>
+      <div>
+        <h3>Comunidad</h3>
+        <a href="/tienda-online-y-comunidad-sobre-nosotros/">Sobre nosotros</a>
+        <a href="/blog/">Historias de packrafters</a>
+        <a href="/encuentro-nacional-packrafting/">Encuentro nacional</a>
+        <a href="/bases-patrocinio/">Patrocinio</a>
+        <a href="/contact/">Contacto</a>
+      </div>
+      <div>
+        <h3>Blogs de interés</h3>
+        {% for b in site.blogs %}{% if b.url %}<a href="{{ b.url }}" rel="noopener">{{ b.nombre }}</a>{% else %}<span>{{ b.nombre }}</span>{% endif %}{% endfor %}
+      </div>
+    </div>
+    <div class="wrap footer__legal">
+      <span>© 2019–<span data-year>2026</span> Packrafting Spain®</span>
+      <a href="/terminos-y-condiciones/">Términos y condiciones</a>
+    </div>
+  </footer>
+  <script src="/assets/js/app.js" defer></script>
+</body>
+</html>

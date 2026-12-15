@@ -1,0 +1,33 @@
+---
+layout: base.njk
+title: Contacto
+permalink: /contact/
+---
+<section class="wrap pagehead">
+  <h1>Contacto</h1>
+  <p class="lead">Dudas sobre material, tu historia para el blog, el encuentro o patrocinios: escríbenos.</p>
+</section>
+<section class="wrap split">
+  <form class="form" data-mailto-form>
+    <label>Nombre<input name="nombre" required autocomplete="name"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label>Asunto
+      <select name="asunto">
+        <option>Consulta sobre material</option>
+        <option>Quiero contar mi historia</option>
+        <option>Encuentro nacional</option>
+        <option>Patrocinio</option>
+        <option>Otro</option>
+      </select>
+    </label>
+    <label>Mensaje<textarea name="mensaje" rows="6" required></textarea></label>
+    <button class="btn" type="submit">Abrir en mi correo</button>
+    <p class="note">El formulario abre tu programa de correo con el mensaje preparado; no guardamos nada en ningún servidor.</p>
+  </form>
+  <div>
+    <h2>Directo</h2>
+    <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    <p><a href="{{ site.instagram }}" rel="noopener">Instagram @packraftingspain</a></p>
+  </div>
+</section>
+<script>window.SITE_EMAIL = {{ site.email | json | safe }};</script>

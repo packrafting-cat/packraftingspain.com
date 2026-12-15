@@ -1,0 +1,21 @@
+{
+  "name": "packraftingspain",
+  "version": "1.0.0",
+  "description": "Web estática de Packrafting Spain (Eleventy + Cloudflare Pages)",
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy",
+    "importar": "node scripts/importar-wayback.mjs"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "cheerio": "^1.2.0"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}

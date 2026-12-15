@@ -1,0 +1,12 @@
+---
+layout: base.njk
+title: Comunidad
+permalink: /blog/
+---
+<section class="wrap pagehead">
+  <h1>Historias de packrafters</h1>
+  <p class="lead">Entrevistas y artículos de la comunidad Packrafting Spain. ¿Quieres contar la tuya? <a href="/contact/">Escríbenos</a>.</p>
+</section>
+<section class="wrap"><div class="posts">
+  {% for e in entradas %}{% include "postcard.njk" %}{% endfor %}
+</div></section>

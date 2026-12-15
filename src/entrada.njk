@@ -1,0 +1,21 @@
+---
+layout: base.njk
+pagination:
+  data: entradas
+  size: 1
+  alias: e
+permalink: "{{ e.url }}"
+eleventyComputed:
+  title: "{{ e.titulo }}"
+  ogimage: "{{ e.imagen or '' }}"
+---
+<article class="wrap article">
+  <p class="crumbs"><a href="/blog/">Comunidad</a> / {{ "Entrevista" if e.tipo == "entrevista" else "Artículo" }}</p>
+  <h1>{{ e.titulo }}</h1>
+  <p class="postcard__meta">{{ e.fecha | fecha }}</p>
+  {% if e.imagen %}<img class="article__hero" src="{{ e.imagen }}" alt="">{% endif %}
+  <div class="prose">
+    {% if e.html %}{{ e.html | safe }}{% else %}<p class="pending">Texto pendiente de importar.</p>{% endif %}
+  </div>
+  <p><a class="more" href="/blog/">← Volver a la comunidad</a></p>
+</article>

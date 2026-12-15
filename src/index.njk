@@ -1,0 +1,54 @@
+---
+layout: base.njk
+bodyclass: home
+description: Tienda online y comunidad de packrafting en España. Packrafts, palas, chalecos y accesorios, historias de packrafters y encuentros.
+---
+<section class="hero">
+  <div class="wrap hero__inner">
+    <p class="eyebrow">Tienda y comunidad</p>
+    <h1>Todo para llevar<br>un barco en la mochila</h1>
+    <p class="lead">Material, consejos y gente con ganas de ríos, lagos y travesías. Empieza aquí tu aventura en packraft.</p>
+    <div class="actions">
+      <a class="btn" href="/categoria-producto/packrafts/">Ver packrafts</a>
+      <a class="btn btn--ghost" href="/blog/">Conoce la comunidad</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap split">
+  <div>
+    <h2>Quiénes somos</h2>
+    <p>Una tienda especializada en packrafting que trabaja con varias marcas y rangos de precio, y una comunidad que apoya a deportistas y aventureros, organiza encuentros y comparte experiencias entre packrafters de habla hispana.</p>
+    <a class="more" href="/tienda-online-y-comunidad-sobre-nosotros/">Leer más →</a>
+  </div>
+  <ul class="pillars">
+    <li><b>Varias marcas</b><span>Anfibio, Aoraki, MRS, Robfin, Pinpack…</span></li>
+    <li><b>Comunidad</b><span>Historias, rutas y viajes compartidos</span></li>
+    <li><b>Encuentros</b><span>Quedadas para remar y conocernos</span></li>
+  </ul>
+</section>
+
+<section class="wrap">
+  <div class="sectionhead"><h2>Packrafts destacados</h2><a class="more" href="/shop/">Todo el catálogo →</a></div>
+  <div class="grid">
+    {% for p in productos | destacados %}{% include "card.njk" %}{% endfor %}
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap books">
+    <h2>Vive la aventura</h2>
+    <div class="books__list">
+      <a href="/producto/packraft-handbook/"><b>The Packraft Handbook</b><span>La guía de referencia del packrafting</span></a>
+      <a href="/producto/the-bikeraft-guide/"><b>The Bikeraft Guide</b><span>Bici + packraft: cómo combinarlos</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="sectionhead"><h2>La comunidad</h2><a class="more" href="/blog/">Todas las historias →</a></div>
+  <p class="lead narrow">Si eres packrafter de habla hispana, comparte tu historia y tus aventuras. Queremos conectar gente para organizar rutas, viajes y encuentros. Síguenos en <a href="{{ site.instagram }}">Instagram</a> y etiquétanos en tus fotos.</p>
+  <div class="posts">
+    {% for e in entradas | limit(6) %}{% include "postcard.njk" %}{% endfor %}
+  </div>
+</section>

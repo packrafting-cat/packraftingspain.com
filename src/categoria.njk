@@ -1,0 +1,19 @@
+---
+layout: base.njk
+pagination:
+  data: categorias
+  size: 1
+  alias: c
+permalink: "/categoria-producto/{{ c.slug }}/"
+eleventyComputed:
+  title: "{{ c.nombre }}"
+---
+<section class="wrap pagehead">
+  <p class="crumbs"><a href="/shop/">Tienda</a> / {{ c.nombre }}</p>
+  <h1>{{ c.nombre }}</h1>
+  <p class="lead">{{ c.intro }}</p>
+  {% if c.slug == "packrafts" %}<div class="chips">{% for m in marcas %}<a class="chip" href="/categoria-producto/packrafts/{{ m.slug }}/">{{ m.nombre }}</a>{% endfor %}</div>{% endif %}
+</section>
+<section class="wrap"><div class="grid">
+  {% for p in productos | deCategoria(c.slug) %}{% include "card.njk" %}{% endfor %}
+</div></section>
